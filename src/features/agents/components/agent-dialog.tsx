@@ -16,7 +16,6 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreateAgent, useUpdateAgent } from "../hooks/use-agents";
-import { choiceKey, DEFAULT_OPTION, MODEL_OPTIONS } from "@/config/models";
 import { AgentAvatar } from "./agent-avatar";
 import type { AgentItem } from "./agent-card";
 
@@ -35,7 +34,6 @@ export function AgentDialog({ open, onOpenChange, agent }: Props) {
     const [name, setName] = useState("");
     const [role, setRole] = useState("");
     const [instructions, setInstructions] = useState("");
-    const [choice, setChoice] = useState<string>(choiceKey(DEFAULT_OPTION));
     const [avatarSeed, setAvatarSeed] = useState("");
 
     useEffect(() => {
@@ -43,7 +41,6 @@ export function AgentDialog({ open, onOpenChange, agent }: Props) {
         setName(agent?.name ?? "");
         setRole(agent?.role ?? "");
         setInstructions(agent?.instructions ?? "");
-        setChoice(agent ? choiceKey(agent) : choiceKey(DEFAULT_OPTION));
         setAvatarSeed(agent?.avatarSeed ?? crypto.randomUUID());
     }, [open, agent]);
 
@@ -51,18 +48,13 @@ export function AgentDialog({ open, onOpenChange, agent }: Props) {
     const canSave = name.trim() !== "" && instructions.trim() !== "" && !pending;
 
     const save = () => {
-        const picked = MODEL_OPTIONS.find((o) => choiceKey(o) === choice) ?? DEFAULT_OPTION;
         const values = {
             name,
             role,
             instructions,
-            provider: picked.provider,
-            model: picked.model,
             avatarSeed,
         };
         const done = { onSuccess: () => onOpenChange(false) };
-        if (agent) update.mutate({ id: agent.id, ...values }, done);
-        else create.mutate(values, done);
     };
 
     return (
@@ -102,18 +94,11 @@ export function AgentDialog({ open, onOpenChange, agent }: Props) {
                     </div>
                     <div className="grid gap-2">
                         <Label htmlFor="agent-model">Model</Label>
-                        <Select value={choice} onValueChange={setChoice}>
-                            <SelectTrigger id="agent-model">
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {MODEL_OPTIONS.map((o) => (
-                                    <SelectItem key={choiceKey(o)} value={choiceKey(o)}>
-                                        {o.label}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
+                        <SelectTrigger id="agent-model">
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                        </SelectContent>
                     </div>
                 </div>
 
