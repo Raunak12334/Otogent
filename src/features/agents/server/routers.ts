@@ -4,7 +4,7 @@ import type { AgentProvider } from "@/generated/prisma/enums";
 import prisma from "@/lib/db";
 import { polarClient } from "@/lib/polar";
 import { createTRPCRouter, protectedProcedure } from "@/trpc/init";
-import { FREE_AGENT_LIMIT } from "../constants";
+import { DEFAULT_MODEL_BY_PROVIDER, FREE_AGENT_LIMIT } from "../constants";
 
 const MAX_AGENT_MEMORIES = 50;
 
@@ -12,8 +12,11 @@ const agentFields = z.object({
   name: z.string().trim().min(1, "Name is required").max(60),
   role: z.string().trim().max(80).default(""),
   instructions: z.string().trim().min(1, "Instructions are required").max(8000),
-  provider: z.enum(["OPENAI", "ANTHROPIC", "GEMINI"]).default("OPENAI"),
-  model: z.string().min(1, "Model is required").default("gpt-4o-mini"),
+  provider: z.enum(["OPENAI", "ANTHROPIC", "GEMINI"]).default("GEMINI"),
+  model: z
+    .string()
+    .min(1, "Model is required")
+    .default(DEFAULT_MODEL_BY_PROVIDER.GEMINI),
   credentialId: z.string().nullable().optional(),
   // Optional: the DB generates one on create; the dialog's "Shuffle" sends a new one.
   avatarSeed: z.string().min(1).max(100).optional(),

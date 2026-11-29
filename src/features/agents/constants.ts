@@ -34,10 +34,13 @@ export const AGENT_MODELS_BY_PROVIDER: Record<
   ],
   GEMINI: [
     {
-      value: "gemini-3.8-flash",
-      label: "Gemini 3.8 Flash (Latest, Fast & Advanced)",
+      value: "gemini-3.5-flash-lite",
+      label: "Gemini 3.5 Flash Lite (Fast & Reliable)",
     },
-    { value: "gemini-2.5-flash", label: "Gemini 2.5 Flash (Fast)" },
+    {
+      value: "gemini-3.8-flash",
+      label: "Gemini 3.8 Flash (Latest)",
+    },
     { value: "gemini-2.5-pro", label: "Gemini 2.5 Pro (Deep Reasoning)" },
   ],
 };
@@ -45,7 +48,7 @@ export const AGENT_MODELS_BY_PROVIDER: Record<
 export const DEFAULT_MODEL_BY_PROVIDER: Record<AgentProvider, string> = {
   OPENAI: "gpt-4o-mini",
   ANTHROPIC: "claude-3-5-sonnet-latest",
-  GEMINI: "gemini-3.8-flash",
+  GEMINI: "gemini-3.5-flash-lite",
 };
 
 export const FREE_AGENT_LIMIT = 1;

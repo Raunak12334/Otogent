@@ -111,7 +111,7 @@ export function AgentChatView({ agentId }: { agentId: string }) {
   );
 
   const { messages, setMessages, sendMessage, status, stop, error } = useChat({
-    id: activeChatId ?? `new-${agentId}`,
+    id: agentId,
     transport,
     onFinish: () => {
       queryClient.invalidateQueries(
@@ -146,11 +146,15 @@ export function AgentChatView({ agentId }: { agentId: string }) {
     ) {
       hydratedChatRef.current = activeChatId;
       setMessages(
-        chatDetail.messages.map((m) => ({
-          id: m.id,
-          role: m.role as UIMessage["role"],
-          parts: (Array.isArray(m.parts) ? m.parts : []) as UIMessage["parts"],
-        })),
+        chatDetail.messages.map(
+          (m: { id: string; role: string; parts: unknown }) => ({
+            id: m.id,
+            role: m.role as UIMessage["role"],
+            parts: (Array.isArray(m.parts)
+              ? m.parts
+              : []) as UIMessage["parts"],
+          }),
+        ),
       );
     }
   }, [activeChatId, chatDetail, setMessages]);
