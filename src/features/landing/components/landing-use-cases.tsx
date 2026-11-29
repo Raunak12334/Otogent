@@ -28,7 +28,7 @@ export function LandingUseCases() {
       <div className="max-w-screen-xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-14 md:mb-20">
           <div className="border-solid border-ploy-accent-primary/20 bg-ploy-accent-primary/8 text-ploy-accent-primary-800 font-semibold text-xs tracking-tight inline-flex items-center mb-4 px-3.5 py-1 rounded-full border">
-            Built for production work
+            Automate your trading
           </div>
           <h2 className="text-ploy-text-primary leading-[1.06] font-bold mb-5 text-4xl tracking-[-0.04em] md:text-6xl">
             Use agents where work already moves.

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { LandingNavbar } from "@/features/landing/components/landing-navbar";
 import { LandingHero } from "@/features/landing/components/landing-hero";
 import { LandingPlatform } from "@/features/landing/components/landing-platform";
-import { LandingWorkflow } from "@/features/landing/components/landing-workflow";
 import { LandingProductDemo } from "@/features/landing/components/landing-product-demo";
 import { LandingUseCases } from "@/features/landing/components/landing-use-cases";
 import { LandingFAQ } from "@/features/landing/components/landing-faq";
@@ -41,12 +40,11 @@ export const metadata: Metadata = {
 export default function LandingPage() {
   return (
     <LandingSmoothScroll>
-      <div className="bg-ploy-background-primary flex flex-col scroll-pt-[5.5rem] min-h-screen text-ploy-text-primary selection:bg-ploy-accent-primary/20 selection:text-ploy-text-primary">
+      <div className="bg-ploy-background-primary flex flex-col scroll-pt-22 min-h-screen text-ploy-text-primary selection:bg-ploy-accent-primary/20 selection:text-ploy-text-primary">
         <LandingNavbar />
         <main>
           <LandingHero />
           <LandingPlatform />
-          <LandingWorkflow />
           <LandingProductDemo />
           <LandingUseCases />
           <LandingFAQ />
