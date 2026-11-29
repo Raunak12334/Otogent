@@ -1,92 +1,149 @@
 "use client";
 
-import { Copy, MessageSquare, MoreVertical, Pencil, Trash2 } from "lucide-react";
+import {
+  Brain,
+  Copy,
+  MessageSquare,
+  MoreVertical,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AgentAvatar } from "./agent-avatar";
 
 export type AgentItem = {
+  id: string;
+  name: string;
+  role: string;
+  instructions: string;
+  provider: "OPENAI" | "ANTHROPIC" | "GEMINI";
+  model: string;
+  avatarSeed: string;
+  credentialId?: string | null;
+  credential?: {
     id: string;
     name: string;
-    role: string;
-    instructions: string;
-    provider: "OPENAI" | "ANTHROPIC" | "GEMINI";
-    model: string;
-    avatarSeed: string;
+    type: string;
+  } | null;
+  _count?: {
+    memories: number;
+    chats: number;
+  };
 };
 
 type Props = {
-    agent: AgentItem;
-    onEdit: (agent: AgentItem) => void;
-    onDelete: (agent: AgentItem) => void;
-    /** Set when the chat page exists, e.g. `/agents/${id}`. The Chat button is hidden without it. */
-    chatHref?: string;
+  agent: AgentItem;
+  onEdit: (agent: AgentItem) => void;
+  onDelete: (agent: AgentItem) => void;
+  /** Set when the chat page exists, e.g. `/agents/${id}`. The Chat button is hidden without it. */
+  chatHref?: string;
 };
 
 export function AgentCard({ agent, onEdit, onDelete, chatHref }: Props) {
-    const copyId = async () => {
-        await navigator.clipboard.writeText(agent.id);
-        toast.success("Agent ID copied");
-    };
+  const copyId = async () => {
+    await navigator.clipboard.writeText(agent.id);
+    toast.success("Agent ID copied");
+  };
 
-    return (
-        <Card className="flex flex-col gap-4 p-5">
-            <div className="flex items-start gap-3">
-                <AgentAvatar seed={agent.avatarSeed} name={agent.name} />
-                <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-base font-semibold">{agent.name}</h3>
-                    <p className="truncate text-sm text-muted-foreground">{agent.role || "No role set"}</p>
-                </div>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" aria-label={`Actions for ${agent.name}`}>
-                            <MoreVertical className="size-4" />
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => onEdit(agent)}>
-                            <Pencil className="size-4" /> Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                            onClick={() => onDelete(agent)}
-                            className="text-destructive focus:text-destructive"
-                        >
-                            <Trash2 className="size-4" /> Delete
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </div>
+  const memoryCount = agent._count?.memories ?? 0;
 
-            <p className="line-clamp-3 min-h-[4.5rem] text-sm text-muted-foreground">{agent.instructions}</p>
-
-            <div className="flex items-center justify-between border-t pt-4">
-                <button
-                    type="button"
-                    onClick={copyId}
-                    className="flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-xs text-muted-foreground hover:bg-muted"
-                    title="Copy agent ID"
+  return (
+    <Card className="justify-between">
+      <CardHeader>
+        <div className="flex min-w-0 items-center gap-3">
+          <AgentAvatar seed={agent.avatarSeed} name={agent.name} />
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <CardTitle className="truncate">{agent.name}</CardTitle>
+            <CardDescription className="truncate">
+              {agent.role || "No role set"}
+            </CardDescription>
+          </div>
+        </div>
+        <CardAction>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={`Actions for ${agent.name}`}
+              >
+                <MoreVertical />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuGroup>
+                <DropdownMenuItem onClick={() => onEdit(agent)}>
+                  <Pencil />
+                  Edit
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={() => onDelete(agent)}
                 >
-                    <Copy className="size-3" />
-                    {agent.id.slice(0, 8)}…
-                </button>
-                {chatHref ? (
-                    <Button asChild variant="ghost" size="sm">
-                        <Link href={chatHref}>
-                            <MessageSquare className="size-4" /> Chat
-                        </Link>
-                    </Button>
-                ) : (
-                    <span className="text-xs text-muted-foreground">{agent.model}</span>
-                )}
-            </div>
-        </Card>
-    );
+                  <Trash2 />
+                  Delete
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </CardAction>
+      </CardHeader>
+
+      <CardContent className="flex flex-1 flex-col justify-between gap-3">
+        <p className="line-clamp-3 text-sm text-muted-foreground">
+          {agent.instructions}
+        </p>
+
+        {memoryCount > 0 ? (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge variant="outline">
+              <Brain data-icon="inline-start" />
+              {memoryCount} {memoryCount === 1 ? "memory" : "memories"}
+            </Badge>
+          </div>
+        ) : null}
+      </CardContent>
+
+      <CardFooter className="justify-between">
+        <Button
+          type="button"
+          variant="outline"
+          size="xs"
+          onClick={copyId}
+          title="Copy agent ID"
+          className="font-mono text-muted-foreground"
+        >
+          <Copy data-icon="inline-start" />
+          {agent.id.slice(0, 8)}…
+        </Button>
+        {chatHref ? (
+          <Button asChild variant="ghost" size="sm">
+            <Link href={chatHref}>
+              <MessageSquare data-icon="inline-start" />
+              Chat
+            </Link>
+          </Button>
+        ) : null}
+      </CardFooter>
+    </Card>
+  );
 }
