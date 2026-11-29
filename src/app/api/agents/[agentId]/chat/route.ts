@@ -142,12 +142,21 @@ export async function POST(
       messages: await convertToModelMessages(messages),
       tools,
       stopWhen: stepCountIs(8),
+      maxRetries: 1,
+      abortSignal: AbortSignal.any([
+        request.signal,
+        AbortSignal.timeout(45_000),
+      ]),
     });
 
     return result.toUIMessageStreamResponse({
       originalMessages: messages,
       headers: {
         "X-Agent-Chat-Id": chat.id,
+      },
+      onError: (err) => {
+        console.error("Agent chat stream error:", err);
+        return err instanceof Error ? err.message : "Agent response failed";
       },
       onFinish: async ({ responseMessage }) => {
         const parts = responseMessage.parts as unknown as Prisma.InputJsonValue;

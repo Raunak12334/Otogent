@@ -21,13 +21,17 @@ export const useSuspenseAgent = (id: string) => {
 
 export const useAgentChat = (agentId: string, chatId: string | null) => {
   const trpc = useTRPC();
-  return useQuery({
-    ...trpc.agents.getChat.queryOptions({
-      agentId,
-      chatId: chatId ?? "",
-    }),
-    enabled: Boolean(chatId),
-  });
+  return useQuery(
+    trpc.agents.getChat.queryOptions(
+      {
+        agentId,
+        chatId: chatId ?? "",
+      },
+      {
+        enabled: Boolean(chatId),
+      },
+    ),
+  );
 };
 
 const useRefreshAgents = (agentId?: string) => {

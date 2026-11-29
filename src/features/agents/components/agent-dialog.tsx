@@ -87,7 +87,7 @@ export function AgentDialog({ open, onOpenChange, agent }: Props) {
 
   const save = () => {
     if (!canSave) return;
-    const provider = agent?.provider ?? "OPENAI";
+    const provider = agent?.provider ?? "GEMINI";
     const model = agent?.model ?? DEFAULT_MODEL_BY_PROVIDER[provider];
 
     const values = {
