@@ -122,7 +122,6 @@ const credentialLogos: Record<CredentialType, string> = {
   [CredentialType.ANTHROPIC]: "/anthropic.svg",
   [CredentialType.GEMINI]: "/gemini.svg",
   [CredentialType.TELEGRAM]: "/telegram.svg",
-  [CredentialType.WHATSAPP]: "/whatsapp.svg",
   [CredentialType.GOOGLE]: "/google.svg",
 };
 

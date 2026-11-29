@@ -23,8 +23,9 @@ model User {
   sessions      Session[]
   accounts      Account[]
   workflows     Workflow[]
-  credentials Credential[]
-  agents        Agent[] 
+  credentials   Credential[]
+  agents        Agent[]
+  agentChats    AgentChat[]
 
   @@unique([email])
   @@map("user")
@@ -87,6 +88,7 @@ user User @relation(fields: [userId], references: [id],onDelete: Cascade)
 createdAt DateTime @default(now())
 updatedAt DateTime @updatedAt
 Node Node[]
+agents Agent[]
 type CredentialType
 }
 
@@ -109,10 +111,9 @@ enum NodeType {
   OPENAI
   ANTHROPIC
   GEMINI
+  AGENT
   TELEGRAM_TRIGGER
   TELEGRAM_ACTION
-  WHATSAPP_TRIGGER
-  WHATSAPP_ACTION
 }
 
 model Node {
@@ -140,7 +141,6 @@ enum CredentialType {
   ANTHROPIC
   GEMINI
   TELEGRAM
-  WHATSAPP
   GOOGLE
 }
 
@@ -190,17 +190,60 @@ enum AgentProvider {
 }
 
 model Agent {
-  id           String        @id @default(cuid())
+  id           String          @id @default(cuid())
   name         String
-  role         String        @default("")
-  instructions String        @db.Text
+  role         String          @default("")
+  instructions String          @db.Text
   provider     AgentProvider
   model        String
-  avatarSeed   String        @default(cuid())
+  avatarSeed   String          @default(cuid())
+  credentialId String?
+  credential   Credential?     @relation(fields: [credentialId], references: [id], onDelete: SetNull)
   userId       String
-  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  memories     AgentMemory[]
+  chats        AgentChat[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
 
   @@index([userId])
+  @@index([credentialId])
+}
+
+model AgentMemory {
+  id        String   @id @default(cuid())
+  agentId   String
+  agent     Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  key       String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([agentId, key])
+  @@index([agentId])
+}
+
+model AgentChat {
+  id        String         @id @default(cuid())
+  title     String         @default("New Chat")
+  agentId   String
+  agent     Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  AgentMessage[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([agentId, userId])
+}
+
+model AgentMessage {
+  id        String    @id @default(cuid())
+  chatId    String
+  chat      AgentChat @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  role      String
+  parts     Json
+  createdAt DateTime  @default(now())
+
+  @@index([chatId, createdAt])
 }

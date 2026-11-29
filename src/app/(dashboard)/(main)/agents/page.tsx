@@ -1,12 +1,25 @@
 import { Suspense } from "react";
-import { LoadingView } from "@/components/entity-components";
-import { AgentsList } from "@/features/agents/components/agent-list";
+import { ErrorBoundary } from "react-error-boundary";
+import {
+  AgentsError,
+  AgentsList,
+  AgentsLoading,
+} from "@/features/agents/components/agent-list";
+import { prefetchAgents } from "@/features/agents/server/prefetch";
+import { requireAuth } from "@/lib/auth-utils";
+import { HydrateClient } from "@/trpc/server";
 
-// If your other pages call requireAuth() / prefetch here, do the same.
-export default function AgentsPage() {
+export default async function AgentsPage() {
+  await requireAuth();
+  prefetchAgents();
+
   return (
-    <Suspense fallback={<LoadingView entity="agents" />}>
-      <AgentsList />
-    </Suspense>
+    <HydrateClient>
+      <ErrorBoundary fallback={<AgentsError />}>
+        <Suspense fallback={<AgentsLoading />}>
+          <AgentsList />
+        </Suspense>
+      </ErrorBoundary>
+    </HydrateClient>
   );
 }
