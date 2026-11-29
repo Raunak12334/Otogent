@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/field"
 import Link from "next/link"
 import Image from "next/image"
+import { AUTH_REDIRECT_PATH } from "@/config/constants"
 import { authClient } from "@/lib/auth-client"
 
 const signupSchema = z.object({
@@ -50,7 +51,7 @@ export const SignupForm = () => {
     const SignInGithub = async () => {
         await authClient.signIn.social({
             provider: "github",
-            callbackURL: "/workflows",
+            callbackURL: AUTH_REDIRECT_PATH,
         }, {
             onError: () => {
                 toast.error("Something went wrong");
@@ -60,7 +61,7 @@ export const SignupForm = () => {
     const SignInGoogle = async () => {
         await authClient.signIn.social({
             provider: "google",
-            callbackURL: "/workflows",
+            callbackURL: AUTH_REDIRECT_PATH,
         }, {
             onError: () => {
                 toast.error("Something went wrong");
@@ -73,10 +74,10 @@ export const SignupForm = () => {
             name: values.email,
             email: values.email,
             password: values.password,
-            callbackURL: "/workflows",
+            callbackURL: AUTH_REDIRECT_PATH,
         }, {
             onSuccess: () => {
-                router.push("/workflows");
+                router.push(AUTH_REDIRECT_PATH);
             },
             onError: (ctx) => {
                 toast.error(ctx.error.message);

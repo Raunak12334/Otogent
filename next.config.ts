@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/dashboard",
-        destination: "/workflows",
+        destination: "/agents",
         permanent: false,
       },
     ];

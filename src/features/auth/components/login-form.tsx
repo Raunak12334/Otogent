@@ -20,6 +20,7 @@ import {
     FieldContent,
 } from "@/components/ui/field"
 import Link from "next/link"
+import { AUTH_REDIRECT_PATH } from "@/config/constants"
 import { authClient } from "@/lib/auth-client"
 import Image from "next/image"
 
@@ -65,10 +66,10 @@ export const LoginForm = () => {
         await authClient.signIn.email({
             email: values.email,
             password: values.password,
-            callbackURL: "/workflows",
+            callbackURL: AUTH_REDIRECT_PATH,
         }, {
             onSuccess: () => {
-                router.push("/workflows");
+                router.push(AUTH_REDIRECT_PATH);
             },
             onError: (ctx) => {
                 toast.error(ctx.error.message);

@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { AUTH_REDIRECT_PATH } from "@/config/constants";
 import { auth } from "./auth";
 
 export const requireAuth = async () => {
@@ -32,6 +33,6 @@ export const requireUnauth = async () => {
     }
 
     if (session) {
-        redirect("/workflows");
+        redirect(AUTH_REDIRECT_PATH);
     }
 };
