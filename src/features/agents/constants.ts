@@ -34,6 +34,10 @@ export const AGENT_MODELS_BY_PROVIDER: Record<
   ],
   GEMINI: [
     {
+      value: "gemini-3.5-flash",
+      label: "Gemini 3.5 Flash (Fast & Capable)",
+    },
+    {
       value: "gemini-3.5-flash-lite",
       label: "Gemini 3.5 Flash Lite (Fast & Reliable)",
     },
@@ -48,7 +52,7 @@ export const AGENT_MODELS_BY_PROVIDER: Record<
 export const DEFAULT_MODEL_BY_PROVIDER: Record<AgentProvider, string> = {
   OPENAI: "gpt-4o-mini",
   ANTHROPIC: "claude-3-5-sonnet-latest",
-  GEMINI: "gemini-3.5-flash-lite",
+  GEMINI: "gemini-3.5-flash",
 };
 
 export const FREE_AGENT_LIMIT = 1;

@@ -373,7 +373,7 @@ export function AgentChatView({ agentId }: { agentId: string }) {
 
           {error ? (
             <div className="mx-auto mb-2 w-full max-w-3xl px-4">
-              <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+              <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive break-words [overflow-wrap:anywhere]">
                 {error.message}
               </p>
             </div>
