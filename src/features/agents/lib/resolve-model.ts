@@ -9,11 +9,11 @@ import prisma from "@/lib/db";
 import { DEFAULT_MODEL_BY_PROVIDER } from "../constants";
 
 const GEMINI_MODEL_ALIASES: Record<string, string> = {
-  "gemini-3.8-flash": "gemini-3.5-flash-lite",
-  "gemini-3.6-flash": "gemini-3.5-flash-lite",
-  "gemini-2.0-flash": "gemini-3.5-flash-lite",
+  "gemini-3.8-flash": "gemini-3.5-flash",
+  "gemini-3.6-flash": "gemini-3.5-flash",
+  "gemini-2.0-flash": "gemini-3.5-flash",
   "gemini-2.0-flash-lite": "gemini-3.5-flash-lite",
-  "gemini-2.5-flash": "gemini-3.5-flash-lite",
+  "gemini-2.5-flash": "gemini-3.5-flash",
   "gemini-2.5-pro": "gemini-2.5-pro-preview-05-06",
 };
 
@@ -83,7 +83,7 @@ export async function resolveAgentModel(params: {
       );
     }
 
-    apiKey = credential.value;
+    apiKey = credential.value.trim();
   } else {
     apiKey = getEnvApiKey(params.provider);
 
