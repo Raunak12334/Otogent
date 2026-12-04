@@ -25,8 +25,12 @@ const quattrocento = Quattrocento({
 });
 
 const getBaseUrl = () => {
-  if (process.env.NEXT_PUBLIC_APP_URL) {
-    return process.env.NEXT_PUBLIC_APP_URL;
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/+$/, "");
+  if (appUrl) {
+    if (appUrl === "https://otogent.com" || appUrl === "http://otogent.com") {
+      return "https://www.otogent.com";
+    }
+    return appUrl;
   }
   return "https://www.otogent.com";
 };
@@ -34,8 +38,7 @@ const getBaseUrl = () => {
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: "Otogent | Agentic trading",
-  description: "Automate your trading",
-  manifest: "/manifest.json",
+  description: "Build Agents for market monitoring",
   icons: {
     icon: [
       { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
@@ -47,14 +50,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Otogent | Agentic trading",
-    description: "Automate your trading",
-    url: "https://otogent.com",
+    description: "Build Agents for market monitoring",
+    url: "https://www.otogent.com",
     type: "website",
     siteName: "Otogent",
     images: [
       {
         url: "/og-image.png",
-        secureUrl: "/og-image.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -65,7 +67,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Otogent | Agentic trading",
-    description: "Automate your trading",
+    description: "Build Agents for market monitoring",
     images: ["/og-image.png"],
   },
 };

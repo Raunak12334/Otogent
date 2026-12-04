@@ -11,17 +11,16 @@ import { LandingSmoothScroll } from "@/features/landing/components/landing-smoot
 
 export const metadata: Metadata = {
   title: "Otogent | Agentic trading",
-  description: "Automate your trading",
+  description: "Build Agents for market monitoring",
   openGraph: {
     title: "Otogent | Agentic trading",
-    description: "Automate your trading",
+    description: "Build Agents for market monitoring",
     url: "https://www.otogent.com",
     type: "website",
     siteName: "Otogent",
     images: [
       {
         url: "/og-image.png",
-        secureUrl: "/og-image.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Otogent | Agentic trading",
-    description: "Automate your trading",
+    description: "Build Agents for market monitoring",
     images: ["/og-image.png"],
   },
 };
