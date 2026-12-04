@@ -35,8 +35,13 @@ export const AgentsEmpty = ({ onNew }: { onNew: () => void }) => {
   );
 };
 
+export const AgentsLoading = () => <LoadingView entity="agents" />;
+export const AgentsError = () => (
+  <ErrorView message="Couldn't load your agents. Refresh to try again." />
+);
+
 export function AgentsList() {
-  const { data: agents, isLoading, isError } = useAgents();
+  const { data: agents } = useAgents();
   const [params] = useAgentsParams();
   const remove = useRemoveAgent();
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -78,26 +83,20 @@ export function AgentsList() {
       }
       search={<AgentsSearch />}
     >
-      {isLoading ? (
-        <LoadingView entity="agents" />
-      ) : isError ? (
-        <ErrorView message="Couldn't load your agents. Refresh to try again." />
-      ) : (
-        <EntityList
-          items={filteredAgents}
-          getKey={(agent) => agent.id}
-          renderItem={(agent: AgentItem) => (
-            <AgentCard
-              agent={agent}
-              onEdit={openEdit}
-              onDelete={confirmDelete}
-            // chatHref={`/agents/${agent.id}`}  // enable when the chat page exists
-            />
-          )}
-          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
-          emptyView={<AgentsEmpty onNew={openCreate} />}
-        />
-      )}
+      <EntityList
+        items={filteredAgents}
+        getKey={(agent) => agent.id}
+        renderItem={(agent: AgentItem) => (
+          <AgentCard
+            agent={agent}
+            onEdit={openEdit}
+            onDelete={confirmDelete}
+            chatHref={`/agents/${agent.id}`}
+          />
+        )}
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+        emptyView={<AgentsEmpty onNew={openCreate} />}
+      />
 
       <AgentDialog
         open={dialogOpen}

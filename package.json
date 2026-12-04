@@ -16,6 +16,7 @@
     "@ai-sdk/anthropic": "^4.0.42",
     "@ai-sdk/google": "^4.0.51",
     "@ai-sdk/openai": "^4.0.47",
+    "@ai-sdk/react": "^4.0.189",
     "@base-ui/react": "^1.6.0",
     "@dicebear/core": "^11.0.0",
     "@dicebear/styles": "^11.0.0",
