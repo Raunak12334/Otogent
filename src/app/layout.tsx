@@ -54,21 +54,12 @@ export const metadata: Metadata = {
     url: "https://www.otogent.com",
     type: "website",
     siteName: "Otogent",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: "Otogent | Agentic trading",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Otogent | Agentic trading",
     description: "Build Agents for market monitoring",
-    images: ["/og-image.png"],
+    images: ["/opengraph-image.png"],
   },
 };
 
